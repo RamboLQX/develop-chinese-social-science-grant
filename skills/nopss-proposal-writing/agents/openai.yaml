@@ -1,0 +1,4 @@
+interface:
+  display_name: "国社科申请写作"
+  short_description: "依据已确认框架起草和实质修改国家社科基金申请各章节文本"
+  default_prompt: "使用 $nopss-proposal-writing 根据已确认的论证框架起草或修改申请书章节。"

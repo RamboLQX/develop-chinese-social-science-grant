@@ -1,0 +1,4 @@
+interface:
+  display_name: "国社科合规检查"
+  short_description: "检查国家社科年度项目的篇幅、结构、匿名信息和年度规则合规性"
+  default_prompt: "使用 $nopss-proposal-compliance 检查这份申请材料的结构、篇幅和匿名合规性。"

@@ -1,4 +1,0 @@
-interface:
-  display_name: "国家社科基金年度项目"
-  short_description: "打磨国家社科基金选题、论证、学术表达、评审与 Word 交付"
-  default_prompt: "使用 $develop-chinese-social-science-grant 帮我打磨国家社科基金年度项目的选题、论证框架、学术表达或现有初稿。"

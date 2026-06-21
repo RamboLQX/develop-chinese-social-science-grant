@@ -1,0 +1,4 @@
+interface:
+  display_name: "国社科选题设计"
+  short_description: "形成国家社科年度项目的选题、题目、选题说明和整体论证框架"
+  default_prompt: "使用 $nopss-topic-design 梳理我的研究想法，并形成可确认的选题和整体论证框架。"

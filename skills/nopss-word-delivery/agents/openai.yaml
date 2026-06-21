@@ -1,0 +1,4 @@
+interface:
+  display_name: "国社科 Word 交付"
+  short_description: "基于官方模板编辑国家社科基金 DOCX 并完成逐页视觉验收"
+  default_prompt: "使用 $nopss-word-delivery 基于官方模板制作并验收最终申报版 DOCX。"

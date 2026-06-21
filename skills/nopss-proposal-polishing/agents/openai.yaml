@@ -1,0 +1,4 @@
+interface:
+  display_name: "国社科文本润色"
+  short_description: "在不改变实质主张的前提下润色和压缩国家社科基金申请文本"
+  default_prompt: "使用 $nopss-proposal-polishing 润色这段申请文本，并保留原有实质主张。"

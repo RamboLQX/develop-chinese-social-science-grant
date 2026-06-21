@@ -1,139 +1,150 @@
-# 国家社科基金年度项目写作 Skill
+# 国家社科基金年度项目写作 Skills
 
-`develop-chinese-social-science-grant` 是一个面向国家社会科学基金年度项目的 Agent Skill，帮助申请人完成选题构思、论证框架、分节写作、初稿诊断、模拟评审、合规检查和 Word 交付。
+`develop-chinese-social-science-grant` 是一组面向国家社会科学基金年度项目的 Agent Skills，分别处理选题设计、申请写作、语言润色、模拟评审、合规检查和 Word 交付。
 
-本 Skill 采用 [Agent Skills 开放标准](https://agentskills.io)，可用于支持该标准的 Agent 工具（如 [Claude Code](https://code.claude.com/docs/en/skills)、[Codex](https://developers.openai.com/codex/skills) 等）。内置年度规则以 2026 年国家社科基金年度项目材料为基线，正式申报时必须核对申报当年的官方公告与模板。
+本仓库采用“一类完整任务对应一个 Skill”的组织方式。每个 Skill 都有独立触发条件、输入边界、工作流、产物和完成门禁；稳定的共同原则、年度基线和项目上下文脚本放在 `skills/_shared/`。
 
-## 能做什么
+本套件遵循 [Agent Skills 开放标准](https://agentskills.io)。内置年度规则以 2026 年国家社科基金年度项目材料为基线，正式申报时必须核对申报当年的官方公告、申请书、课题论证活页和单位内部通知。
 
-| 工作 | 主要输出 |
-|---|---|
-| 选题构思 | 关键问题清单、候选方向比较、课题名称建议、选题边界 |
-| 选题说明 | 300 字以内的选题说明草案及篇幅检查 |
-| 整体框架 | 核心问题、研究缺口、研究目标、研究模块和全文论证关系 |
-| 分节写作 | 选题依据、研究内容、创新、成果、研究基础和经费说明 |
-| 初稿诊断 | 致命问题、重要问题、表达问题、证据位置和修改顺序 |
-| 语言修改 | 学术、专业、严谨、客观、精准和简洁的改写稿 |
-| 模拟评审 | 十项维度评审、一致性检查、待核验事项和终审结论 |
-| 合规检查 | 章节、篇幅、题目、关键词、匿名线索、占位符和表述风险检查 |
-| Word 交付 | 基于官方模板的评阅版或清洁版 DOCX，以及逐页视觉验收 |
+## Skill 索引
+
+| Skill | 职责 | 主要产物 |
+|---|---|---|
+| [`nopss-topic-design`](skills/nopss-topic-design/SKILL.md) | 选题、题目、选题说明和整体论证框架 | 方向对比、课题名称、300 字选题说明、论证链和大纲 |
+| [`nopss-proposal-writing`](skills/nopss-proposal-writing/SKILL.md) | 依据已确认框架分节起草或实质修改 | 选题依据、研究内容、创新、成果、研究基础等分节文本 |
+| [`nopss-proposal-polishing`](skills/nopss-proposal-polishing/SKILL.md) | 不改变实质主张的语言润色、压缩和术语统一 | 清洁修订稿、字数结果和需要实质确认的问题 |
+| [`nopss-proposal-review`](skills/nopss-proposal-review/SKILL.md) | 初稿诊断、模拟评审和全文一致性检查 | 分级问题、证据与影响、修改优先级和终审意见 |
+| [`nopss-proposal-compliance`](skills/nopss-proposal-compliance/SKILL.md) | 年度规则、章节、篇幅、占位符和匿名检查 | 合规报告、机械检查结果和待人工确认事项 |
+| [`nopss-word-delivery`](skills/nopss-word-delivery/SKILL.md) | 基于官方模板编辑、清理和视觉验收 DOCX | 评阅版或清洁申报版 Word 文件 |
+
+## 设计边界
+
+- 每个 Skill 只完成自己声明的任务，不保留一个包办全流程的总 Skill。
+- Skill 不相互引用内部参考文件或脚本；只共享 `skills/_shared/` 中的稳定横切规则。
+- 多阶段协作通过申请项目目录中的已确认稿件、`task_plan.md`、`findings.md` 和 `progress.md` 交接，不依赖隐式 Skill 调用链。
+- 多个 Skill 可在同一项目中先后使用，但每一阶段都先完成本 Skill 的确认与验收。
 
 ## 不能替代什么
 
 - 不能替申请人虚构原创观点、研究数据、文献、前期成果或团队经历。
-- 不能替代申报当年的正式公告、模板、单位内部通知和科研管理部门审核。
+- 不能替代申报当年的正式公告、模板、单位通知和科研管理部门审核。
 - 不能替代领域专家对理论判断、方法适用性和学术贡献的审核。
-- 不能给出可信的中标概率，也不模拟真实会评专家身份。
-- 不默认适用于重大项目、教育部人文社科项目或省级项目（扩展到其他项目需用户提供对应规则）。
+- 不给出可信的中标概率，不模拟真实会评专家身份。
+- 不默认适用于重大项目、教育部人文社科项目或省级社科项目。
 
 ## 运行要求
 
 - 支持 Agent Skills 的 Agent 工具。
-- Python 3.9+（脚本仅使用标准库，读取 `.docx` 无须额外包）。
-- 处理 DOCX 时需要 Agent 具备 Word 创建、编辑和渲染能力；没有该能力时仍可完成文本诊断和 Markdown 草稿。
+- Python 3.9+；内置脚本仅使用标准库，读取 `.docx` 无需额外 Python 包。
+- 处理 DOCX 时，Agent 需具备 Word 创建、编辑、渲染和逐页视觉检查能力。
 
 ## 安装
 
-将 `develop-chinese-social-science-grant/` 目录复制到 Agent 的 skills 目录：
+安装完整套件时，必须同时复制 `skills/_shared` 和 6 个 `skills/nopss-*` 目录，不要只复制 `SKILL.md`。
 
-**Claude Code**
+### Codex
+
+```bash
+mkdir -p ~/.codex/skills
+cp -R skills/_shared skills/nopss-* ~/.codex/skills/
+```
+
+### Claude Code
+
 ```bash
 mkdir -p ~/.claude/skills
-cp -R develop-chinese-social-science-grant ~/.claude/skills/
+cp -R skills/_shared skills/nopss-* ~/.claude/skills/
 ```
 
-**Codex**
+如果只安装某一个 Skill，仍需同时复制 `skills/_shared`。例如：
+
 ```bash
-mkdir -p ~/.agents/skills
-cp -R develop-chinese-social-science-grant ~/.agents/skills/
+cp -R skills/_shared skills/nopss-proposal-review ~/.codex/skills/
 ```
 
-也可以直接将仓库链接发给 Agent，由 Agent 自动完成安装。安装后重启或刷新 Agent，确认 Skill 出现在列表中（Claude Code 输入 `/develop-chinese-social-science-grant`；Codex 运行 `/skills` 或输入 `$develop-chinese-social-science-grant`）。项目级安装只需将目录复制到目标项目的 `.claude/skills/` 或 `.agents/skills/` 下。
+安装后开启新会话或刷新 Skill 列表。
 
 ## 快速开始
 
-1. 为每项申请建立独立目录，放入已有的官方公告、申请书模板、论证活页、单位通知和申报材料。
-2. 打开该目录并调用 Skill。复制下面的模板，将已知信息填写进去；暂时不确定的内容可以写“待定”。以下为 Codex 的显式调用方式；在 Claude Code 中，将首行改为 `/develop-chinese-social-science-grant`：
+为每项申请建立独立目录，放入已有的官方公告、申请书模板、论证活页、单位通知和申报材料。然后按当前任务调用对应 Skill。
 
-   ```text
-   $develop-chinese-social-science-grant
+例如，从初步方向开始：
 
-   我想开始准备一项国家社科基金年度项目申请。
+```text
+$nopss-topic-design
 
-   课题简称：<课题简称或“待定”>
-   申报年份：<申报年份>
-   项目类别：<重点/一般/青年/西部或“待定”>
-   申报学科：<一级或二级学科或“待定”>
-   当前阶段：<只有想法/已有提纲/已有初稿/准备终审>
+请检查当前目录中的材料，先说明已知信息、缺失信息和待核验事项，
+再通过提问帮助我比较候选方向。在我确认前，不要展开完整申请书。
+```
 
-   请先检查当前目录中的材料，说明已有材料、缺失信息和待核验事项，再通过提问帮助我确定下一步。在我确认方案前，不要直接生成完整申请书。
-   ```
+对现有初稿做评审：
 
-Agent 会在对话中判断是否需要建立项目上下文。持续、多阶段的申报项目由 Agent 自动维护上下文；单次诊断、润色或检查无需预先初始化文件。
+```text
+$nopss-proposal-review
 
-Skill 也支持隐式调用。显式调用更适合首次使用和需要严格控制工作范围的任务。
+请先诊断这份初稿，按致命问题、重要问题和表达问题分级，
+每条给出原文证据、影响和修改动作。在我确认修改方案前不要重写。
+```
 
-## 工作模式
+## 推荐协作顺序
 
-| 模式 | 适用阶段 | 核心行为 |
-|---|---|---|
-| A：构思与选题打磨 | 只有研究兴趣或材料线索 | 提问→比较方向→检查题目→确认核心命题 |
-| B：整体方向与大纲 | 已有课题方向 | 确定论证链→选题说明→各节功能和字数→确认后展开 |
-| C：初稿诊断与修改 | 已有初稿 | 分级诊断→最小修改方案→等待确认→改写+一致性检查 |
-| D：模拟评审与终审 | 提交前 | 合规→逐项评审→证据+修改动作→区分已证实/需专家判断 |
-| E：Word 交付 | 需要 DOCX | 模板局部编辑→评阅版/清洁版→逐页渲染检查 |
+不同项目可从任意阶段开始。完整流程通常为：
 
-## 自动检查脚本
+1. `nopss-topic-design`：确认选题、题目和论证框架。
+2. `nopss-proposal-writing`：按已确认框架分节起草或实质修改。
+3. `nopss-proposal-polishing`：在内容稳定后单独做语言和篇幅修订。
+4. `nopss-proposal-review`：从评审者视角找出实质问题并确定修改优先级。
+5. `nopss-proposal-compliance`：核对年度规则、匿名、章节和篇幅。
+6. `nopss-word-delivery`：在官方模板中生成并验收最终 DOCX。
+
+这是协作建议，不是 Skill 之间的运行时依赖链。
+
+## 自动合规检查
 
 ```bash
 # 基本文本检查
-python3 <skill-root>/scripts/check_application.py <申请文件>
+python3 skills/nopss-proposal-compliance/scripts/check_application.py <申请文件>
 
 # 匿名活页检查
-python3 <skill-root>/scripts/check_application.py <申请文件> \
+python3 skills/nopss-proposal-compliance/scripts/check_application.py <申请文件> \
   --anonymous --identity-term <姓名> --identity-term <单位>
 ```
 
-脚本检查章节齐全性、篇幅、题目和关键词数量、高风险表述、占位符和匿名线索。`[ERROR]` 表示机械规则未通过（退出码 1），`[WARN]` 需人工核验。脚本不能替代学术质量判断和 Word 完整结构检查。
+脚本检查章节齐全性、篇幅、题目和关键词数量、高风险表述、占位符和匿名线索。`[ERROR]` 表示机械规则未通过，`[WARN]` 需要人工核验。脚本不能替代学术质量判断、Word 完整格式检查或科研管理部门审核。
 
 ## 目录结构
 
 ```text
 develop-chinese-social-science-grant/
-├── SKILL.md              # Skill 入口和执行规则
-├── agents/
-│   └── openai.yaml       # Codex 接口定义
-├── references/
-│   ├── academic-writing-style.md  # 语言门禁规则
-│   ├── grant-writing-methods.md   # 通用基金写作方法
-│   ├── nopss-annual-project.md    # 年度项目结构与规则
-│   ├── review-rubric.md           # 评审维度与诊断标准
-│   ├── section-playbook.md        # 各章节写作要求
-│   └── word-delivery.md           # Word 交付流程
-└── scripts/
-    ├── check_application.py       # 合规与篇幅检查
-    └── init_project.py            # 项目上下文初始化
+├── README.md
+├── LICENSE
+└── skills/
+    ├── _shared/
+    │   ├── core-principles.md
+    │   ├── project-context.md
+    │   ├── references/nopss-annual-project.md
+    │   └── scripts/init_project.py
+    ├── nopss-topic-design/
+    ├── nopss-proposal-writing/
+    ├── nopss-proposal-polishing/
+    ├── nopss-proposal-review/
+    ├── nopss-proposal-compliance/
+    └── nopss-word-delivery/
 ```
 
-## 推荐协作方式
-
-1. 先让 Agent 检查材料并说明当前阶段、缺失信息和风险。
-2. 让 Agent 给出修改方案、影响范围和验收方式，确认后再写作或修改。
-3. 每次只处理一个明确任务，长文按章节推进；完成局部修改后执行全文一致性检查。
-4. 由申请人在本地运行长耗时流程，把日志交给 Agent 验收。
-5. 提交前安排领域同行和科研管理部门人工审核。
-
-## 隐私与事实安全
-
-- 未经明确授权，不把完整选题、草稿、姓名、单位、未公开数据或评审意见上传到外部服务。
-- 外部检索时只提交必要关键词，不发送完整未公开申请文本。
-- 所有文献、数据、项目编号和前期成果须追溯到原始材料；无法核验的内容标记为待核验。
-- 使用 AI 辅助申请时，遵守申报机构、所在单位和数据提供方的相关规定。
+每个 `nopss-*` 目录至少包含 `SKILL.md` 和 `agents/openai.yaml`；按需包含 `references/` 或 `scripts/`。
 
 ## 更新年度规则
 
-每个申报年度开始时：从[全国哲学社会科学工作办公室](https://www.nopss.gov.cn/)获取当年公告、申请书和论证活页，比较规则变化，更新 `references/nopss-annual-project.md` 中的基线和日期，并重新运行 Skill 验证和脚本测试。
+每个申报年度开始时，从[全国哲学社会科学工作办公室](https://www.nopss.gov.cn/)获取当年公告、申请书和论证活页，比较规则变化，更新 `skills/_shared/references/nopss-annual-project.md` 中的基线、来源和日期，然后重新执行 Skill 结构验证和合规脚本测试。
+
+## 隐私与事实安全
+
+- 未经明确授权，不把完整选题、草稿、姓名、单位、未公开数据或评审意见发送到外部服务。
+- 外部检索时只提交必要关键词，不发送完整未公开申请文本。
+- 所有文献、数据、项目编号和前期成果都必须追溯到原始材料；无法核验的内容标记为待核验。
+- 使用 AI 辅助申请时，遵守申报机构、所在单位和数据提供方的相关规定。
 
 ## 许可
 
-本仓库的原创代码和文档使用 [MIT License](LICENSE)。国家社科基金公告、申请书、课题论证活页及其他官方材料不随本仓库再分发，其权利归原权利人所有；请从官方来源下载并遵守适用要求。
+本仓库的原创代码和文档使用 [MIT License](LICENSE)。国家社科基金公告、申请书、课题论证活页及其他官方材料不随本仓库再分发，其权利归原权利人所有。

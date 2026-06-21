@@ -1,0 +1,4 @@
+interface:
+  display_name: "国社科申请评审"
+  short_description: "诊断和模拟评审国家社科基金申请并提出有证据的修改顺序"
+  default_prompt: "使用 $nopss-proposal-review 评审这份申请初稿并给出分级问题和修改顺序。"
