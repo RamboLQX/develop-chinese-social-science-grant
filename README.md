@@ -1,6 +1,6 @@
-# 国家社科基金年度项目写作 Skills
+# 写国社科基金本子的 Agent Skills
 
-`develop-chinese-social-science-grant` 是一组面向国家社会科学基金年度项目的 Agent Skills，分别处理选题设计、申请写作、语言润色、模拟评审、合规检查和 Word 交付。
+这是一套面向“写基金本子”“写国社科本子”和“国家社科基金申请书写作”场景的开源 Agent Skills，支持 Codex、Claude Code 等工具，分别处理选题设计、申请写作、语言润色、模拟评审、合规检查和 Word 交付。
 
 本仓库采用“一类完整任务对应一个 Skill”的组织方式。每个 Skill 都有独立触发条件、输入边界、工作流、产物和完成门禁；稳定的共同原则、年度基线和项目上下文脚本放在 `skills/_shared/`。
 
