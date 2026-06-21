@@ -107,7 +107,6 @@ develop-chinese-social-science-grant/
 │   ├── nopss-annual-project.md    # 年度项目结构与规则
 │   ├── review-rubric.md           # 评审维度与诊断标准
 │   ├── section-playbook.md        # 各章节写作要求
-│   ├── source-map.md              # 方法来源对应关系
 │   └── word-delivery.md           # Word 交付流程
 └── scripts/
     ├── check_application.py       # 合规与篇幅检查

@@ -145,4 +145,3 @@ python <skill-root>/scripts/check_application.py <申请文件> --anonymous \
 - 各章节写作与诊断：[references/section-playbook.md](references/section-playbook.md)
 - 初稿评审与一致性检查：[references/review-rubric.md](references/review-rubric.md)
 - Word 创建、修订和验收：[references/word-delivery.md](references/word-delivery.md)
-- 经验材料来源对应：[references/source-map.md](references/source-map.md)
